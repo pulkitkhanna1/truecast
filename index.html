@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truecast Jewellery Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a quiet, exact jewellery video studio, not a software product
+   IDEA a jeweller's lit display window: each film sits in its own white vitrine on a plinth
+   PICTURE the three real client films playing side by side as vitrines, full width under the title
+   COLOUR pure white ground, near-black ink, one champagne-gold accent; at night the vitrines stay lit on a deep ground
+   TYPE Cormorant Garamond for titles, Inter for text
+   LAYOUT title across the top with the ask beside it, vitrines beneath; phone: title, swipeable vitrines, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0e0d);--ink:light-dark(#151413,#f3f0ea);--soft:light-dark(#5d5a55,#b7b1a7);--line:light-dark(#e7e3dc,#2a2724);--panel:light-dark(#f6f4f0,#191715);--gold:light-dark(#9a7330,#d3ad62);--case:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px)}
+h2{font-size:clamp(32px,3.6vw,46px)}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;text-decoration:none}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.hero .ask{display:grid;gap:18px;justify-items:start}
+.vit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.case{margin:0}
+.case .glass{background:var(--case);border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 40px -30px rgba(0,0,0,.35)}
+.case video{width:100%;aspect-ratio:4/5;object-fit:cover}
+.case .plinth{height:14px;margin:0 6%;background:linear-gradient(var(--line),var(--panel));border-radius:0 0 6px 6px}
+.case figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:14px;color:var(--soft)}
+.case figcaption b{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.1}
+.ba{background:var(--panel)}
+.ba .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ba video{width:100%;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ba ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.ba li{padding-left:22px;position:relative}
+.ba li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--gold)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.svc article{background:var(--bg);padding:26px 24px;display:grid;gap:10px;align-content:start}
+.svc article p{color:var(--soft);font-size:15px}
+.svc .out{font-size:13px;color:var(--gold);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px;counter-reset:s}
+.steps li{list-style:none;border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:8px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--gold)}
+.steps p{color:var(--soft);font-size:15px}
+.steps ol{padding:0;margin:0}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pk article{border:1px solid var(--line);border-radius:6px;padding:26px 24px;display:grid;gap:14px;align-content:start;background:var(--bg)}
+.pk article.main{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pk .who{font-size:14px;color:var(--soft)}
+.pk ul{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:15px}
+.tiers{display:flex;flex-wrap:wrap;gap:8px}
+.tiers span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.promise{background:var(--ink);color:var(--bg)}
+.promise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.promise p{color:color-mix(in srgb,var(--bg) 78%,var(--ink));font-size:17px}
+.promise h2 span{color:var(--gold)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px;align-items:center}
+summary::after{content:"+";font-size:22px;color:var(--gold);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px;max-width:64ch}
+.contact{background:var(--panel)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:26px;display:grid;gap:14px}
+.mail{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--soft)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.model{padding-top:0}
+.model .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.model .head p{color:var(--soft);max-width:44ch;margin:0}
+.vit.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.case img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:900px){.vit.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px}.vit.five .case{flex:0 0 38%;scroll-snap-align:start}}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.pair{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.pair div{position:relative}
+.pair img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pair span{position:absolute;left:6px;top:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.88);color:#151413;padding:2px 7px;border-radius:999px}
+.pair div+div span{background:#151413;color:#fff}
+.styles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:clamp(16px,2vw,24px)}
+.styles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+@media (max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.styles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:860px){.links{display:none}}
+@media (max-width:900px){.svc,.pk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pk article.main{grid-column:1/-1}}
+@media (max-width:760px){.hero .top,.ba .grid,.promise .wrap,.faq,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .top{gap:20px}}
+@media (max-width:600px){
+  .links{display:none}
+  .vit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px}
+  .vit .case{flex:0 0 78%;scroll-snap-align:center}
+  .vit.five .case{flex-basis:64%}
+  .svc,.pk,.steps{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Truecast<span>.</span></a>
+    <div class="links"><a href="#work">Work</a><a href="#photos">Photos</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></div>
+    <a class="btn" href="#contact">Get a free video</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Jewellery videos that make people stop scrolling and buy.</h1>
+      <div class="ask">
+        <p class="lead">We are a video studio for jewellery brands. Send us one product photo or a design and get back a polished product film, on-model shots and lifestyle scenes, with every stone and curve kept true to your piece. No shoot, no couriered samples.</p>
+        <a class="btn" href="#contact">Send us one product, free</a>
+      </div>
+    </div>
+
+    <div class="vit" id="work" aria-label="Recent films">
+      <figure class="case">
+        <div class="glass"><video src="media/ring.mp4" poster="media/ring.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Diamond ring turning on white"></video></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><video src="media/earring.mp4" poster="media/earring.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gold earring turning on white"></video></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><video src="media/bracelet.mp4" poster="media/bracelet.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gold bracelet turning on white"></video></div>
+        <div class="plinth"></div>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <div><b>Under 6 hours</b>for your first film</div>
+      <div><b>1080p</b>9:16 for Reels, 4:5 for feed and product pages</div>
+      <div><b>True to the piece</b>stone count, shape and size checked frame by frame</div>
+    </div>
+  </div>
+</header>
+
+<section class="band model" id="on-model" aria-labelledby="om-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="om-h">On model</h2>
+      <p>The same piece, worn. Editorial shots and short films for ads, Reels and product pages.</p>
+    </div>
+    <div class="vit five" aria-label="On-model films and shots">
+      <figure class="case">
+        <div class="glass"><video src="media/model-onyx.mp4" poster="media/model-onyx.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Model wearing a black onyx ring, hand on chest"></video></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><video src="media/model-hoop.mp4" poster="media/model-hoop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Model wearing a silver hoop earring, close on the ear"></video></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><img src="media/still-onyx.jpg" alt="Model wearing a black onyx ring" loading="lazy"></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><video src="media/model-onyx-2.mp4" poster="media/model-onyx-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Model wearing a black onyx ring, turning her head"></video></div>
+        <div class="plinth"></div>
+      </figure>
+      <figure class="case">
+        <div class="glass"><img src="media/still-hoop.jpg" alt="Model wearing a silver hoop earring against blue" loading="lazy"></div>
+        <div class="plinth"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band model" id="photos" aria-labelledby="ph-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ph-h">Catalogue photos too</h2>
+      <p>A plain phone photo in, a finished catalogue photo out: studio, on-model, bridal and macro, all from the same single shot.</p>
+    </div>
+    <div class="pairs">
+      <figure class="pair">
+        <div><img src="media/photos/before-1.jpg" alt="Phone photo of a ring" loading="lazy"><span>Sent</span></div>
+        <div><img src="media/photos/after-1.jpg" alt="Finished catalogue photo of the same ring" loading="lazy"><span>Delivered</span></div>
+      </figure>
+      <figure class="pair">
+        <div><img src="media/photos/before-4.jpg" alt="Phone photo of a stud earring" loading="lazy"><span>Sent</span></div>
+        <div><img src="media/photos/after-4.jpg" alt="Finished catalogue photo of the same stud earring" loading="lazy"><span>Delivered</span></div>
+      </figure>
+      <figure class="pair">
+        <div><img src="media/photos/before-5.jpg" alt="Phone photo of a necklace set" loading="lazy"><span>Sent</span></div>
+        <div><img src="media/photos/after-5.jpg" alt="Finished catalogue photo of the same necklace set" loading="lazy"><span>Delivered</span></div>
+      </figure>
+      <figure class="pair">
+        <div><img src="media/photos/before-6.jpg" alt="Phone photo of a bangles" loading="lazy"><span>Sent</span></div>
+        <div><img src="media/photos/after-6.jpg" alt="Finished catalogue photo of the same bangles" loading="lazy"><span>Delivered</span></div>
+      </figure>
+    </div>
+    <div class="styles" aria-label="Photo styles">
+      <img src="media/photos/style-bracelet-indian_bridal.jpg" alt="Bridal look with gold bracelet" loading="lazy">
+      <img src="media/photos/style-earring-indian_bridal.jpg" alt="Gold earrings on a bride" loading="lazy">
+      <img src="media/photos/style-jewellery_set-closeup.jpg" alt="Necklace set worn" loading="lazy">
+      <img src="media/photos/style-jewellery_set-macro.jpg" alt="Gold necklace set on black" loading="lazy">
+      <img src="media/photos/style-maan_tika-studio.jpg" alt="Maang tikka on white" loading="lazy">
+      <img src="media/photos/style-pendant-macro.jpg" alt="Gold pendant on black" loading="lazy">
+      <img src="media/photos/style-ring-macro.jpg" alt="Diamond ring on black" loading="lazy">
+      <img src="media/photos/style-ring-modern_wear.jpg" alt="Ring worn on hand" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band ba" aria-labelledby="ba-h">
+  <div class="wrap grid">
+    <video src="media/before-after.mp4" poster="media/before-after.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Before and after: 720p draft next to the finished 1080p film"></video>
+    <div>
+      <h2 id="ba-h">The difference is in the finish.</h2>
+      <p class="lead" style="margin-top:14px">Anyone can generate a spinning ring. Ours are finished like a studio film:</p>
+      <ul>
+        <li>Light travels across the metal, so gold reads polished, not flat.</li>
+        <li>Pure white background and clean edges, ready for your product page.</li>
+        <li>Full 1080p, sharpened detail on every stone.</li>
+        <li>Checked against your piece before it reaches you, so nothing is added, lost or reshaped.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h">What we make for you</h2>
+    <p class="lead" style="margin-top:12px">Everything a launch needs, from a single photo or design of each piece.</p>
+    <div class="svc">
+      <article><h3>Product films</h3><p>The piece turning in light on pure white, the hero video for product pages and Reels.</p><span class="out">5 s · 9:16 and 4:5</span></article>
+      <article><h3>On-model shots</h3><p>Your jewellery worn by a model who matches your audience, at its true size.</p><span class="out">Stills or short motion</span></article>
+      <article><h3>Lifestyle scenes</h3><p>Café tables, vanity trays, window light: scenes that match your feed.</p><span class="out">Stills or living photos</span></article>
+      <article><h3>Ad creatives</h3><p>Motion variants of your best-sellers to test against your current static ads.</p><span class="out">Several hooks per product</span></article>
+      <article><h3>Launch from a design</h3><p>Films and model shots made from your design before the piece is made, so you can take pre-orders sooner.</p><span class="out">For new collections</span></article>
+      <article><h3>Catalogue refresh</h3><p>Older listings with photos only get a film each, in batches.</p><span class="out">Monthly batches</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" aria-labelledby="pr-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="pr-h">How it works</h2>
+    <ol class="steps">
+      <li><h3>Send the piece</h3><p>A product photo, a link to your listing, or the design. Tell us the metal, stones and size.</p></li>
+      <li><h3>We create and check</h3><p>We build the film and shots, then check shape, stone count and size against your piece frame by frame.</p></li>
+      <li><h3>You post it</h3><p>Files arrive in 1080p, sized for Reels, feed and product pages. Revisions until it matches.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="packages" aria-labelledby="pk-h" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 id="pk-h">Ways to work with us</h2>
+    <div class="pk">
+      <article>
+        <h3>Free sample</h3>
+        <p class="who">See it on your own product first</p>
+        <ul><li>1 product film of one of your pieces</li><li>Made from the photo on your site</li><li>Yours to use</li></ul>
+        <a class="btn ghost" href="#contact">Request a sample</a>
+      </article>
+      <article>
+        <h3>5-piece trial</h3>
+        <p class="who">For a launch or your best-sellers</p>
+        <ul><li>Product film, on-model shot and lifestyle scene for 5 pieces</li><li>Delivered within 48 hours</li><li>Counts toward your first month if you continue</li></ul>
+        <a class="btn ghost" href="#contact">Ask about the trial</a>
+      </article>
+      <article class="main">
+        <h3>Monthly studio</h3>
+        <p class="who">Every new piece, every month, one fixed fee</p>
+        <div class="tiers"><span>10 pieces a month</span><span>20 pieces a month</span><span>50 pieces a month</span></div>
+        <ul><li>Film, on-model and lifestyle for each piece</li><li>48-hour turnaround</li><li>Ad creative variants each month</li><li>We take on a few new brands each month</li></ul>
+        <a class="btn" href="#contact">Get pricing</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band promise" aria-labelledby="pm-h">
+  <div class="wrap">
+    <h2 id="pm-h">If it doesn't match your piece, <span>we redo it.</span></h2>
+    <p>Our one rule: the jewellery in the film is your jewellery. Same stones, same count, same shape, same size. If anything drifts, we fix it until it matches, at no cost.</p>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 id="faq-h">Questions brands ask</h2>
+    <div>
+      <details open><summary>Will it change my design?</summary><p>No. Every film is checked against your photo or design for stone count, shape, proportions and clasp before delivery, and we redo anything that differs.</p></details>
+      <details><summary>What do I need to send?</summary><p>One clear product photo, a link to the listing, or the design. Add the metal, stone details and size if they aren't on the listing.</p></details>
+      <details><summary>How fast is it?</summary><p>Your first film in under 6 hours. Monthly batches come back within 48 hours.</p></details>
+      <details><summary>Which formats do I get?</summary><p>1080p MP4 in 9:16 for Reels and Stories and 4:5 for feed, ads and product pages. Other sizes on request.</p></details>
+      <details><summary>Can I use the videos in ads?</summary><p>Yes. Everything we deliver is yours to use on your site, social channels, marketplaces and paid ads.</p></details>
+      <details><summary>Do you work with brands outside India?</summary><p>Yes. We work with brands in the US, UK, Europe and Australia, billed in USD.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-h">Send us one product. We'll send back its film.</h2>
+      <p class="lead" style="margin-top:14px">Email a link to any piece from your site. You'll get a free 5-second film made from it, usually the same day.</p>
+    </div>
+    <div class="card">
+      <span class="note">Email</span>
+      <span class="mail" id="mail">pulkitkhanna1@gmail.com</span>
+      <div class="row">
+        <a class="btn" href="mailto:pulkitkhanna1@gmail.com?subject=Free%20jewellery%20video">Write to us</a>
+        <button class="btn ghost" id="copy" type="button">Copy email</button>
+      </div>
+      <span class="note">Based in Bengaluru, India. Working with brands worldwide.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Truecast · a Reherb studio</span><span>Jewellery product films, on-model and lifestyle content</span></div>
+</footer>
+
+<script>
+{
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("mail").textContent.trim());
+      btn.textContent = "Copied";
+    } catch (e) {
+      btn.textContent = "Select and copy above";
+    }
+    setTimeout(() => { btn.textContent = "Copy email"; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
